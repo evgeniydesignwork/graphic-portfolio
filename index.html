@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Evgeniy — Graphic Designer</title>
+<link rel="icon" href="https://evgeniydesignwork.github.io/favicon.ico" sizes="any">
+<link rel="icon" href="https://evgeniydesignwork.github.io/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="https://evgeniydesignwork.github.io/apple-touch-icon.png">
+<meta name="theme-color" content="#0e0e10">
 <meta name="description" content="Graphic design portfolio: social media, campaign visuals, sponsorship content and merch for iGaming, esports and crypto brands.">
 <link rel="artifact-thumbnail" href="img/bd_cover.jpg">
 <link rel="preload" href="fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
@@ -202,6 +206,13 @@ html,body{overflow-x:clip}
 .nav nav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media (max-width:480px){.switch a{padding:0 9px;font-size:12.5px}.nav-left{gap:6px}}
 @media (max-width:370px){.switch a{padding:0 7px;font-size:12px}.home-btn{display:none}}
+
+/* same header-to-hero gap as Motion / UI/UX / hub */
+.hero{padding-top:56px}
+@media (max-width:860px){.hero{padding-top:40px}}
+/* glass project cards, same as the other pages */
+.pcard,.pcard .thumb{background:transparent}
+.pcard{-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 </style>
 <script>document.documentElement.className+=" js"</script>
 </head>
