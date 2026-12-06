@@ -134,21 +134,24 @@ body>:not(#bgfx):not(.lb){position:relative;z-index:1}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pcard,.pcard .thumb img{transition:none}}
 
-/* direction switcher (home + Graphic / Motion / UI/UX) */
-.nav-left{display:flex;align-items:center;gap:20px;min-width:0}
+/* direction switcher (Graphic / Motion / UI/UX) + name next to the Telegram button */
+.nav-left{display:flex;align-items:center;min-width:0}
+.nav-right{display:flex;align-items:center;gap:18px}
+.nav-right .brand{font-size:var(--h4,18px);transition:color .2s}
+.nav-right .brand:hover{color:var(--accent)}
 .switch{display:flex;align-items:center;gap:2px;padding:4px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.03)}
-.switch a{display:inline-flex;align-items:center;justify-content:center;height:32px;padding:0 14px;border-radius:999px;font-size:var(--meta,14px);font-weight:500;line-height:1;color:var(--muted);white-space:nowrap;transition:color .2s,background .2s}
+.switch a{position:relative;display:inline-flex;align-items:center;justify-content:center;height:32px;padding:0 14px;border-radius:999px;font-size:var(--meta,14px);font-weight:500;line-height:1;color:var(--muted);white-space:nowrap;transition:color .25s,box-shadow .3s}
 .switch a[aria-current="page"]{background:var(--fg);color:#0e0e10}
-.switch a:hover,.switch a[aria-current="page"]:hover{background:var(--accent);color:#fff}
+.switch a:not([aria-current="page"]):hover{color:var(--fg);box-shadow:0 12px 26px -6px rgba(255,59,13,.95),0 4px 16px -6px rgba(255,59,13,.7)}
 .switch a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media (max-width:640px){
-  .nav-left{gap:12px}
-  .brand .bt{display:none}
+  .nav-right{gap:12px}
+  .nav-right .brand{font-size:15px}
   .switch a{padding:0 10px;font-size:13px}
   .nav .btn .tg-txt{display:none}
   .nav .btn{width:44px;padding:0;justify-content:center;gap:0}
 }
-@media (max-width:360px){.switch a{padding:0 8px;font-size:12px}}
+@media (max-width:370px){.switch a{padding:0 8px;font-size:12px}.nav-right .brand{font-size:14px}}
 </style>
 <script>document.documentElement.className+=" js"</script>
 </head>
@@ -156,9 +159,9 @@ body>:not(#bgfx):not(.lb){position:relative;z-index:1}
 <canvas id="bgfx" aria-hidden="true"></canvas>
 <header class="nav">
   <div class="wrap">
-    <div class="nav-left"><a class="brand" href="https://evgeniydesignwork.github.io/" title="Home"><i></i><span class="bt">Evgeniy</span></a><div class="switch" role="navigation" aria-label="Portfolio directions"><a href="https://evgeniydesignwork.github.io/graphic-portfolio/" aria-current="page">Graphic</a><a href="https://evgeniydesignwork.github.io/motion/">Motion</a><a href="https://evgeniydesignwork.github.io/portfolio/">UI/UX</a></div></div>
+    <div class="nav-left"><div class="switch" role="navigation" aria-label="Portfolio directions"><a href="https://evgeniydesignwork.github.io/graphic-portfolio/" aria-current="page">Graphic</a><a href="https://evgeniydesignwork.github.io/motion/">Motion</a><a href="https://evgeniydesignwork.github.io/portfolio/">UI/UX</a></div></div>
     <nav><a href="#work">All work</a><a href="#contact">Contact</a></nav>
-    <a class="btn primary" href="https://t.me/evgencreative" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.04 15.6 8.9 19.3c.4 0 .6-.2.8-.4l2-1.9 4.1 3c.8.4 1.3.2 1.5-.7l2.7-12.6c.2-1.1-.4-1.5-1.1-1.2L3.2 11.6c-1.1.4-1.1 1-.2 1.3l4 1.2 9.3-5.8c.4-.3.8-.1.5.2L9.04 15.6z"/></svg> <span class="tg-txt">@evgencreative</span></a>
+    <div class="nav-right"><a class="brand" href="https://evgeniydesignwork.github.io/" title="Home">Evgeniy</a><a class="btn primary" href="https://t.me/evgencreative" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.04 15.6 8.9 19.3c.4 0 .6-.2.8-.4l2-1.9 4.1 3c.8.4 1.3.2 1.5-.7l2.7-12.6c.2-1.1-.4-1.5-1.1-1.2L3.2 11.6c-1.1.4-1.1 1-.2 1.3l4 1.2 9.3-5.8c.4-.3.8-.1.5.2L9.04 15.6z"/></svg> <span class="tg-txt">@evgencreative</span></a></div>
   </div>
 </header>
 
