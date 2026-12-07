@@ -686,7 +686,7 @@ html,body{overflow-x:clip}
         <div><div class="k">03</div><h3>All works</h3><p class="side">6 images. Click any image to view it full size; use the arrow keys to browse.</p></div>
         <div class="gwrap"><div class="gsec"><div class="ghead"><h4>Posters</h4><span>6</span></div><div class="gallery"><a class="tile" href="img/ps_001.jpg" data-w="1064" data-h="1478"><img src="img/t/ps_001.jpg" width="720" height="1000" alt="Posters — Posters 1" loading="lazy" decoding="async"></a><a class="tile" href="img/ps_002.jpg" data-w="1064" data-h="1478"><img src="img/t/ps_002.jpg" width="720" height="1000" alt="Posters — Posters 2" loading="lazy" decoding="async"></a><a class="tile" href="img/ps_003.jpg" data-w="1064" data-h="1478"><img src="img/t/ps_003.jpg" width="720" height="1000" alt="Posters — Posters 3" loading="lazy" decoding="async"></a><a class="tile" href="img/ps_004.jpg" data-w="1064" data-h="1478"><img src="img/t/ps_004.jpg" width="720" height="1000" alt="Posters — Posters 4" loading="lazy" decoding="async"></a><a class="tile" href="img/ps_005.jpg" data-w="1474" data-h="2048"><img src="img/t/ps_005.jpg" width="720" height="1000" alt="Posters — Posters 5" loading="lazy" decoding="async"></a><a class="tile" href="img/ps_006.jpg" data-w="1474" data-h="2048"><img src="img/t/ps_006.jpg" width="720" height="1000" alt="Posters — Posters 6" loading="lazy" decoding="async"></a></div></div></div>
       </section>
-      <a class="nextcase" href="#bigdeal"><span>Next case</span><b>BigDeal Partners →</b></a>
+      <a class="nextcase" href="#home"><span>Back to</span><b>All Graphic work →</b></a>
     </div>
   </div>
 </main>
@@ -736,8 +736,11 @@ html,body{overflow-x:clip}
     var v=views[h]?h:'home';
     document.querySelectorAll('[data-view]').forEach(function(el){el.classList.toggle('on',el.getAttribute('data-view')===v)});
     if(h==='work'||h==='contact'||h==='top'){var w=document.getElementById(h);if(w){w.scrollIntoView();return}}
-    window.scrollTo(0,0);
+    var de=document.documentElement,sb=de.style.scrollBehavior;de.style.scrollBehavior='auto';
+    function top(){window.scrollTo(0,0);de.scrollTop=0;document.body.scrollTop=0}
+    top();requestAnimationFrame(function(){top();setTimeout(function(){top();de.style.scrollBehavior=sb},60)});
   }
+  if('scrollRestoration' in history)history.scrollRestoration='manual';
   window.addEventListener('hashchange',show);
   show();
 })();
