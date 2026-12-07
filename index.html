@@ -213,6 +213,9 @@ html,body{overflow-x:clip}
 /* glass project cards, same as the other pages */
 .pcard,.pcard .thumb{background:transparent}
 .pcard{-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+
+/* equal card heights within the list (2-column layout) */
+@media (min-width:861px){.plist{grid-auto-rows:1fr}.pcard .thumb{width:100%;height:100%}}
 </style>
 <script>document.documentElement.className+=" js"</script>
 </head>
