@@ -214,8 +214,12 @@ html,body{overflow-x:clip}
 .pcard,.pcard .thumb{background:transparent}
 .pcard{-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 
-/* equal card heights within the list (2-column layout) */
-@media (min-width:861px){.plist{grid-auto-rows:1fr}.pcard .thumb{width:100%;height:100%}}
+/* graphic: whole cover collage visible (never cropped), a bit more compact, centred in the card */
+.pcard{grid-template-columns:1fr 1fr;align-items:center}
+.pcard .thumb{aspect-ratio:auto;height:auto;align-self:center;padding:16px;background:transparent}
+.pcard .thumb img{position:static;display:block;width:100%;height:auto;object-fit:contain;border-radius:10px}
+.pcard .body{padding:30px 34px;align-self:stretch}
+@media (max-width:860px){.pcard{grid-template-columns:1fr}.pcard .thumb{padding:12px 12px 0}}
 </style>
 <script>document.documentElement.className+=" js"</script>
 </head>
