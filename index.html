@@ -214,6 +214,10 @@ html,body{overflow-x:clip}
 .pcard,.pcard .thumb{background:transparent}
 .pcard{-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 
+
+/* cards: thumb always fills the card, stack before the text column gets taller than the collage */
+.pcard .thumb{aspect-ratio:auto;align-self:stretch}.pcard .thumb::before{content:"";display:block;padding-top:75%}
+@media (max-width:1039px){.pcard{grid-template-columns:1fr}}
 </style>
 <script>document.documentElement.className+=" js"</script>
 </head>
